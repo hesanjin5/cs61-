@@ -1,0 +1,31 @@
+def generate_hailstone_sequence(n):
+    """
+    生成一个冰雹序列。
+
+    参数:
+    n (int): 序列的起始数字。
+
+    返回:
+    list: 包含冰雹序列的列表。
+    """
+    if not isinstance(n, int) or n <= 0:
+        raise ValueError("起始数字必须是正整数。")
+
+    sequence = [n]
+    while n != 1:
+        if n % 2 == 0:
+            n //= 2
+        else:
+            n = 3 * n + 1
+        sequence.append(n)
+    return sequence
+
+# 示例用法
+if __name__ == "__main__":
+    try:
+        start_number = int(input("请输入一个正整数作为冰雹序列的起始数字: "))
+        hailstone_seq = generate_hailstone_sequence(start_number)
+        print(f"冰雹序列 ({start_number}): {hailstone_seq}")
+        print(f"序列长度: {len(hailstone_seq)}")
+    except ValueError as e:
+        print(f"发生错误: {e}")
